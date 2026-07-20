@@ -1,0 +1,1 @@
+"""EduNova backend application package."""

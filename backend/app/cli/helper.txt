@@ -1,0 +1,10 @@
+# EduNova MVP developer commands
+
+```bash
+uv run alembic upgrade head
+uv run edunova create-superuser
+uv run edunova reset-db
+```
+
+The CLI intentionally bootstraps only the Platform Super Admin. Teachers and students are
+created through the protected Users API.
