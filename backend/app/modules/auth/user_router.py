@@ -49,16 +49,8 @@ async def update_me(
     return success_response(result, message="User profile updated successfully")
 
 
-@router.post(
-    "/users",
-    response_model=APIResponse[UserResponse],
-    status_code=status.HTTP_201_CREATED,
-)
-async def create_user(
-    payload: UserCreate,
-    _: UserCreateDep,
-    service: UserServiceDep,
-) -> APIResponse[UserResponse]:
+@router.post("/users", response_model=APIResponse[UserResponse], status_code=status.HTTP_201_CREATED,)
+async def create_user(payload: UserCreate, _: UserCreateDep, service: UserServiceDep) -> APIResponse[UserResponse]:
     return success_response(await service.create_user(payload), message="User created successfully")
 
 
